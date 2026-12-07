@@ -66,6 +66,29 @@ The dedicated Kaggle ML chapter is an independent, hands-on companion to Kaggle'
 
 Every lesson pairs a visual experiment with an editable browser notebook. The lab runs real pandas and scikit-learn APIs inside the isolated Python worker, uses embedded housing data, includes concrete change-and-observe challenges, and finishes with assertions that check the practical deliverable.
 
+## Inference Engineering
+
+The dedicated **Inference Engineering** chapter is an original learning companion
+to Philip Kiely's *Inference Engineering* (Baseten Books, 2026). It includes 28
+expandable deep dives covering product requirements, model evaluation, prefill and
+decode, latency metrics, MoE, GPU memory, the roofline model, software, batching,
+attention, quantization, speculation, caching, parallelism, disaggregation,
+multimodal workloads, and production operations.
+
+Four browser-local labs explore latency budgets, weight and KV memory, roofline
+bottlenecks, and speculative-decoding tradeoffs. Hypothetical inputs and explicit
+assumptions distinguish the calculators from device benchmarks. Six knowledge
+checks include explanations and lesson links. Understanding markers persist in
+browser storage when available. The chapter supports lesson search, direct links,
+light/dark themes, and mobile layouts without adding dependencies.
+
+Open `http://127.0.0.1:4173/#inference-roadmap` after starting the static server.
+Run the numerical regression checks with:
+
+```bash
+node --test tests/inference-engineering.test.cjs
+```
+
 ## Android app
 
 The [`android`](android/) project packages the complete learning website as an offline-first native Android experience. It adds a chapter navigator, previous/next controls, reading progress, resume support, fullscreen lesson media, safe external-reference handling, and an HTTPS-backed local asset origin for Web Workers, WebAssembly, ONNX, and the bundled Python labs.
