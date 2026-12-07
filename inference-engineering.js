@@ -46,7 +46,7 @@
             </article>`).join('')}
         </section>`).join('');
     document.getElementById('ie-toc').innerHTML = course.map(section => `<a href="#${section.id}">${section.title}</a>`).join('') +
-        '<a href="#ie-labs">Interactive labs</a><a href="#ie-checkpoint">Check your understanding</a><a href="#ie-resources">Sources & further study</a>';
+        '<a href="#ie-labs">Interactive labs</a><a href="#ie-checkpoint">Check your understanding</a><a href="#ie-book">Read the book</a><a href="#ie-resources">Sources & further study</a>';
     document.getElementById('ie-lesson-count').textContent = `${lessons.length} deep dives`;
 
     const storageKey = 'machinelearner-inference-progress-v1';

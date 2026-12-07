@@ -105,6 +105,19 @@ body[data-theme="dark"] .ie-course .ie-button:not(.secondary) { color: #102b25; 
 .ie-course .ie-feedback { margin-top: .7rem; padding: .75rem; background: var(--ie-tint); border-radius: 6px; font-size: .9375rem; }
 .ie-course .ie-resource-list { padding-left: 1.2rem; }
 .ie-course .ie-resource-list li { margin: .7rem 0; }
+.ie-course .ie-pdf-reader { border: 1px solid var(--ie-border); border-radius: 8px; padding: 1rem; margin-top: 1.5rem; }
+.ie-course .ie-pdf-reader [hidden] { display: none !important; }
+.ie-course .ie-pdf-pagination { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.ie-course .ie-pdf-pagination .ie-button { font-size: .875rem; padding: .5rem .7rem; }
+.ie-course .ie-pdf-page-form { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; font-size: .875rem; }
+.ie-course .ie-pdf-page-form input { width: 5rem; }
+.ie-course .ie-pdf-settings { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 1rem; margin-top: 1rem; }
+.ie-course .ie-pdf-status { min-height: 1.6em; }
+.ie-course .ie-pdf-stage { max-height: 80dvh; min-height: 260px; overflow: auto; padding: 16px; background: #cdd7d5; border-radius: 5px; overscroll-behavior: contain; }
+.ie-course .ie-pdf-page { margin: 0 auto; background: #fff; box-shadow: 0 2px 10px #0002; }
+.ie-course .ie-pdf-page canvas { display: block; max-width: none; height: auto; }
+.ie-course .ie-pdf-text { white-space: pre-line; max-height: 28rem; overflow: auto; padding: 1rem; font-size: 1rem; border: 1px solid var(--ie-border); border-radius: 6px; }
+.ie-course .ie-pdf-reader :disabled { opacity: .55; cursor: not-allowed; }
 .ie-course :is(a, button, input, select, summary):focus-visible { outline: 3px solid var(--ie-accent); outline-offset: 4px; }
 @media (max-width: 1050px) {
     .ie-course .ie-layout { grid-template-columns: 190px minmax(0,1fr); gap: 1.5rem; }
@@ -125,6 +138,10 @@ body[data-theme="dark"] .ie-course .ie-button:not(.secondary) { color: #102b25; 
     .ie-course h2 { font-size: 1.5rem; }
 }
 @media (max-width: 420px) {
+    .ie-course .ie-pdf-reader { padding: .75rem; }
+    .ie-course .ie-pdf-settings { grid-template-columns: 1fr; }
+    .ie-course .ie-pdf-pagination { gap: .5rem; }
+    .ie-course .ie-pdf-stage { padding: 8px; }
     .ie-course .ie-controls { grid-template-columns: 1fr; }
     .ie-course .ie-results { grid-template-columns: 1fr; }
     .ie-course .ie-results > div { display: flex; align-items: baseline; justify-content: space-between; gap: .75rem; }

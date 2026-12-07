@@ -27,7 +27,7 @@
     <link rel="stylesheet" href="neural-and-gate.css?v=20260801-and-gate-1">
     <link rel="stylesheet" href="learner-experience.css?v=20260803-typography-2">
     <link rel="stylesheet" href="learning-studio.css?v=20260905-3">
-    <link rel="stylesheet" href="inference-engineering.css?v=20261206-1">
+    <link rel="stylesheet" href="inference-engineering.css?v=20261206-2">
     <script>
         window.MathJax = {
             tex: {
@@ -8569,14 +8569,14 @@ for step in range(8):
 
         <section class="chapter ie-course" data-chapter="inference-engineering">
             <nav class="chapter-nav" aria-label="Inference Engineering sections">
-                <a href="#inference-roadmap">Overview</a><a href="#ie-foundations">Lessons</a><a href="#ie-labs">Interactive labs</a><a href="#ie-checkpoint">Knowledge check</a><a href="#ie-resources">Sources</a>
+                <a href="#inference-roadmap">Overview</a><a href="#ie-foundations">Lessons</a><a href="#ie-labs">Interactive labs</a><a href="#ie-checkpoint">Knowledge check</a><a href="#ie-book">Book</a><a href="#ie-resources">Sources</a>
             </nav>
             <section class="ie-hero example-section" id="inference-roadmap" aria-labelledby="ie-hero-title">
                 <div>
                     <span class="ie-eyebrow">INFERENCE ENGINEERING · A PRACTICAL DEEP DIVE</span>
                     <h2 id="ie-hero-title">From model weights to production.</h2>
                     <p>Understand what happens after training. Follow a request through the GPU, find the bottleneck, and build a service that balances speed, quality, reliability, and cost.</p>
-                    <div class="ie-actions"><a class="ie-button" href="#ie-foundations">Start learning</a><a class="ie-button secondary" href="#ie-labs">Explore the labs</a></div>
+                    <div class="ie-actions"><a class="ie-button" href="#ie-foundations">Start learning</a><a class="ie-button secondary" href="#ie-labs">Explore the labs</a><a class="ie-button secondary" href="#ie-book">Read the book</a></div>
                     <p class="ie-hero-meta"><span id="ie-lesson-count">28 deep dives</span> · 4 interactive labs · 6 knowledge checks</p>
                 </div>
                 <div class="ie-schematic" role="img" aria-label="Request path: client and queue, prefill builds KV state, decode reads that state and generates tokens, streaming delivers output. Runtime, infrastructure, and tooling support the complete path.">
@@ -8632,6 +8632,29 @@ for step in range(8):
                         </article>
                     </section>
                     <section class="ie-quiz" id="ie-checkpoint" aria-labelledby="ie-quiz-title"><span class="ie-eyebrow">RETRIEVAL PRACTICE</span><h2 id="ie-quiz-title">Can you explain the mechanism?</h2><p>Answer all six questions. Each result explains the reasoning and links back to the relevant lesson. You can revise your choices and check again.</p><form id="ie-quiz-form"></form></section>
+                    <section class="ie-book ie-resources" id="ie-book" aria-labelledby="ie-book-title">
+                        <span class="ie-eyebrow">THE ORIGINAL BOOK</span><h2 id="ie-book-title">Read Inference Engineering</h2>
+                        <p><cite>Inference Engineering</cite> by Philip Kiely · Baseten Books, 2026 · 259 PDF pages · 23 MB. Browse the supplied book here while studying the companion lessons.</p>
+                        <div id="ie-book-reader" class="ie-pdf-reader" aria-label="Inference Engineering PDF reader" aria-busy="false">
+                            <div class="ie-pdf-toolbar">
+                                <div class="ie-pdf-pagination" role="group" aria-label="Book page navigation">
+                                    <button class="ie-button secondary" type="button" data-book-previous data-book-control disabled>Previous page</button>
+                                    <form class="ie-pdf-page-form"><label for="ie-book-page">PDF page</label><input id="ie-book-page" data-book-page data-book-control type="number" min="1" max="259" step="1" value="1" required disabled><span>of <span data-book-count>259</span></span><button class="ie-button secondary" type="submit" data-book-control disabled>Go</button></form>
+                                    <button class="ie-button secondary" type="button" data-book-next data-book-control disabled>Next page</button>
+                                </div>
+                                <div class="ie-pdf-settings">
+                                    <label class="ie-control">Jump to a chapter<select data-book-chapter data-book-control disabled><option value="">Choose a chapter</option><option value="5">Table of contents</option><option value="17">Inference</option><option value="25">Prerequisites</option><option value="41">Models</option><option value="73">Hardware</option><option value="95">Software</option><option value="119">Techniques</option><option value="155">Modalities</option><option value="179">Production</option><option value="211">Glossary</option><option value="233">Recommended reading</option></select></label>
+                                    <label class="ie-control">Book zoom<select data-book-zoom data-book-control disabled><option value="fit">Fit to width</option><option value="0.75">75%</option><option value="1">100%</option><option value="1.25">125%</option><option value="1.5">150%</option><option value="2">200%</option></select></label>
+                                </div>
+                            </div>
+                            <p class="ie-note ie-pdf-status" data-book-status role="status">The preview loads when you reach this section.</p>
+                            <button class="ie-button" type="button" data-book-load>Load book preview</button>
+                            <div class="ie-pdf-stage" tabindex="0" role="region" aria-label="Book page preview. Use left and right arrow keys to change pages." hidden><div class="ie-pdf-page" hidden><canvas role="img" aria-label="Book page preview"></canvas></div></div>
+                            <details data-book-page-text hidden><summary>Read page text</summary><div class="ie-pdf-text" data-book-text></div></details>
+                        </div>
+                        <div class="ie-actions"><a class="ie-button secondary" href="assets/books/inference-engineering.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a><a class="ie-button secondary" href="assets/books/inference-engineering.pdf" download="Inference Engineering.pdf">Download PDF</a></div>
+                        <p class="ie-note">Page controls use PDF page numbers. From the table of contents onward, subtract two to find the printed page number. The reader also provides extractable page text; the original PDF is available above if your browser cannot display the preview.</p>
+                    </section>
                     <section class="ie-resources" id="ie-resources" aria-labelledby="ie-resources-title">
                         <span class="ie-eyebrow">SOURCE NOTES &amp; NEXT STEPS</span><h2 id="ie-resources-title">Continue from the primary sources</h2>
                         <p>This independent learning companion is based on <cite>Inference Engineering</cite> by Philip Kiely, published by Baseten Books (2026), supplied as a PDF. The lessons are original explanations and examples, organized around the book’s concepts. Source ranges above use printed page numbers; add two for PDF viewer page numbers in the supplied edition.</p>
@@ -8678,7 +8701,8 @@ for step in range(8):
     <script src="neural-engine.js?v=20260905-2"></script>
     <script src="neural-and-gate-three.js?v=20260905-2"></script>
     <script src="inference-engineering-content.js?v=20261206-1"></script>
-    <script src="inference-engineering.js?v=20261206-1"></script>
+    <script src="inference-engineering.js?v=20261206-2"></script>
+    <script src="inference-book-reader.js?v=20261206-1"></script>
     <script src="learning-studio.js?v=20261206-inference-1"></script>
 </body>
 </html>

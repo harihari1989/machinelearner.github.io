@@ -80,7 +80,15 @@ bottlenecks, and speculative-decoding tradeoffs. Hypothetical inputs and explici
 assumptions distinguish the calculators from device benchmarks. Six knowledge
 checks include explanations and lesson links. Understanding markers persist in
 browser storage when available. The chapter supports lesson search, direct links,
-light/dark themes, and mobile layouts without adding dependencies.
+light/dark themes, and mobile layouts without requiring a build tool.
+
+The supplied 259-page book is included at
+[`assets/books/inference-engineering.pdf`](assets/books/inference-engineering.pdf).
+The **Read the book** section provides a lazy-loaded PDF preview with page and
+chapter navigation, zoom, keyboard controls, extractable page text, and open/download
+links. PDF.js 5.6.205 and its rendering assets are bundled locally under their
+Apache 2.0 license, so the reader requires no CDN. The book and reader assets also
+follow the Android app's existing website-asset synchronization.
 
 Open `http://127.0.0.1:4173/#inference-roadmap` after starting the static server.
 Run the numerical regression checks with:
