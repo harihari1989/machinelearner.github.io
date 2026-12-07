@@ -7,7 +7,7 @@
     }).observe(chapterNav);
 
     // Use the existing chapter controls as the single source of navigation behavior.
-    const destinations = ['ai-categories','math-atlas','python-mental-model','ml-intro','kaggle-ml-roadmap','and-gate-lab','rl-fundamentals','transformer-map'];
+    const destinations = ['ai-categories','math-atlas','python-mental-model','ml-intro','kaggle-ml-roadmap','and-gate-lab','rl-fundamentals','transformer-map','inference-roadmap'];
     const chapters = [...document.querySelectorAll('.chapter-btn')];
     document.querySelectorAll('.guided-curriculum li').forEach((item, index) => {
         const strong = item.querySelector('strong');

@@ -13,8 +13,8 @@
             window.location.replace(localPreview.href);
         }
     </script>
-    <title>Machine Learner · A Guided Path from Math to Transformers</title>
-    <meta name="description" content="Learn machine learning through interactive experiments, 3D neural networks, runnable Python, and visual explanations of the math.">
+    <title>Machine Learner · A Guided Path from Math to Inference</title>
+    <meta name="description" content="Learn machine learning through interactive experiments, 3D neural networks, runnable Python, visual math, and an in-depth guide to production inference engineering.">
     <link rel="preload" href="assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css?v=20260803-mobile-playground-2">
     <link rel="stylesheet" href="math-deep-dive.css">
@@ -27,6 +27,7 @@
     <link rel="stylesheet" href="neural-and-gate.css?v=20260801-and-gate-1">
     <link rel="stylesheet" href="learner-experience.css?v=20260803-typography-2">
     <link rel="stylesheet" href="learning-studio.css?v=20260905-3">
+    <link rel="stylesheet" href="inference-engineering.css?v=20261206-2">
     <script>
         window.MathJax = {
             tex: {
@@ -43,7 +44,7 @@
     <a class="skip-link" href="#learning-roadmap">Skip to learning content</a>
     <header>
         <h1><span class="brand-mark" aria-hidden="true">m<span>l</span></span> Machine Learner</h1>
-        <p>A guided path from mathematical foundations to transformers</p>
+        <p>A guided path from mathematical foundations to production inference</p>
         <div class="mode-switcher" role="group" aria-label="Theme mode">
             <span class="mode-label">Appearance</span>
             <button class="mode-btn is-active" data-theme="light" type="button" aria-pressed="true">Light</button>
@@ -61,6 +62,7 @@
         <button class="chapter-btn" type="button" role="tab" aria-selected="false" data-chapter="neural"><span>6</span>Neural Networks</button>
         <button class="chapter-btn" type="button" role="tab" aria-selected="false" data-chapter="reinforcement-learning"><span>7</span>Reinforcement Learning</button>
         <button class="chapter-btn" type="button" role="tab" aria-selected="false" data-chapter="llm-foundations"><span>8</span>Transformers</button>
+        <button class="chapter-btn" type="button" role="tab" aria-selected="false" data-chapter="inference-engineering"><span>9</span>Inference Engineering</button>
     </div>
 
     <main id="main-content" tabindex="-1">
@@ -76,7 +78,7 @@
                 <span class="depth-kicker">Start here · no prerequisites assumed</span>
                 <h2 id="learning-roadmap-title">Build one idea at a time</h2>
                 <p class="section-intro">Follow the numbered chapters in order. Each one answers a single question, gives you a small experiment, and ends with something you should be able to explain without notes.</p>
-                <ol class="guided-curriculum" aria-label="Eight-step machine learning curriculum">
+                <ol class="guided-curriculum" aria-label="Nine-step machine learning curriculum">
                     <li><span>1</span><div><strong>Start with the learning loop</strong><p>See how examples, predictions, errors, and feedback fit together.</p><small>Checkpoint: name the task, experience, and performance measure.</small></div></li>
                     <li><span>2</span><div><strong>Build the math</strong><p>Use vectors to represent data, matrices to transform it, probability to express uncertainty, and derivatives to improve a model.</p><small>Checkpoint: read \(y=Wx+b\) and \(\theta\leftarrow\theta-\eta\nabla L\) aloud.</small></div></li>
                     <li><span>3</span><div><strong>Express it in Python and PyTorch</strong><p>Move from Python objects to NumPy arrays, tensors, automatic gradients, modules, and optimizers.</p><small>Checkpoint: write and run one complete training step.</small></div></li>
@@ -85,6 +87,7 @@
                     <li><span>6</span><div><strong>Build neural networks from one neuron</strong><p>Trace the forward pass, loss, gradients, update, multilayer networks, CNNs, RNNs, and LSTMs.</p><small>Checkpoint: explain backpropagation as reusable local derivatives.</small></div></li>
                     <li><span>7</span><div><strong>Learn from actions and rewards</strong><p>Model agent–environment interaction, discounted return, value functions, Bellman updates, exploration, Q-learning, and policy gradients.</p><small>Checkpoint: explain the difference between reward, return, value, and policy.</small></div></li>
                     <li><span>8</span><div><strong>Arrive at transformers</strong><p>Follow tokens through embeddings, attention, residual blocks, training, and autoregressive inference; then study the research lineage.</p><small>Checkpoint: explain what attention reads, mixes, and writes.</small></div></li>
+                    <li><span>9</span><div><strong>Engineer inference for production</strong><p>Trace prefill and decode, budget GPU memory, identify bottlenecks, and choose serving optimizations that meet real workload requirements.</p><small>Checkpoint: defend an optimization using quality, latency, throughput, and cost.</small></div></li>
                 </ol>
                 <div class="learner-callout"><strong>A useful rhythm:</strong> read the intuition, predict what the visual will do, run the experiment, change one input, and explain the result in one sentence.</div>
                 <a class="learner-primary-action" href="#ai-categories">Begin: understand the learning loop</a>
@@ -8564,6 +8567,114 @@ for step in range(8):
             </section>
         </section>
 
+        <section class="chapter ie-course" data-chapter="inference-engineering">
+            <nav class="chapter-nav" aria-label="Inference Engineering sections">
+                <a href="#inference-roadmap">Overview</a><a href="#ie-foundations">Lessons</a><a href="#ie-labs">Interactive labs</a><a href="#ie-checkpoint">Knowledge check</a><a href="#ie-book">Book</a><a href="#ie-resources">Sources</a>
+            </nav>
+            <section class="ie-hero example-section" id="inference-roadmap" aria-labelledby="ie-hero-title">
+                <div>
+                    <span class="ie-eyebrow">INFERENCE ENGINEERING · A PRACTICAL DEEP DIVE</span>
+                    <h2 id="ie-hero-title">From model weights to production.</h2>
+                    <p>Understand what happens after training. Follow a request through the GPU, find the bottleneck, and build a service that balances speed, quality, reliability, and cost.</p>
+                    <div class="ie-actions"><a class="ie-button" href="#ie-foundations">Start learning</a><a class="ie-button secondary" href="#ie-labs">Explore the labs</a><a class="ie-button secondary" href="#ie-book">Read the book</a></div>
+                    <p class="ie-hero-meta"><span id="ie-lesson-count">28 deep dives</span> · 4 interactive labs · 6 knowledge checks</p>
+                </div>
+                <div class="ie-schematic" role="img" aria-label="Request path: client and queue, prefill builds KV state, decode reads that state and generates tokens, streaming delivers output. Runtime, infrastructure, and tooling support the complete path.">
+                    <p class="ie-schematic-label">THE LIFE OF A REQUEST</p>
+                    <div class="ie-flow">
+                        <div><strong>Client &amp; queue</strong><small>Format, route, admit</small></div>
+                        <div class="ie-flow-phases"><span><strong>Prefill</strong><small>Read prompt<br>Build KV state</small></span><span><strong>Decode</strong><small>Read KV state<br>Generate next token</small></span></div>
+                        <div><strong>Stream to the user</strong><small>First response, then steady delivery</small></div>
+                    </div>
+                    <div class="ie-stream" aria-hidden="true"><span>Models</span><span>Hardware</span><span>Runtime</span><span>Production</span></div>
+                </div>
+            </section>
+            <div class="ie-layout">
+                <aside class="ie-sidebar" aria-label="Inference Engineering table of contents">
+                    <p class="ie-sidebar-title">IN THIS CHAPTER</p><nav class="ie-toc" id="ie-toc" aria-label="Inference topics"></nav>
+                    <div class="ie-progress"><label for="ie-progress-meter">Your understanding</label><progress id="ie-progress-meter" max="28" value="0"></progress><span id="ie-progress-text" role="status">0 of 28 understood</span><p id="ie-storage-note">Mark a lesson after you can explain it. Progress is saved in this browser.</p></div>
+                </aside>
+                <div class="ie-reading">
+                    <div id="ie-lessons"></div>
+                    <noscript><p class="ie-worked">Enable JavaScript to read the lesson library and use the interactive labs in this chapter.</p></noscript>
+                    <section class="ie-labs" id="ie-labs" aria-labelledby="ie-labs-title">
+                        <span class="ie-eyebrow">CHANGE ONE THING. EXPLAIN THE RESULT.</span><h2 id="ie-labs-title">An intuition you can experiment with</h2>
+                        <p>These browser-local calculators illustrate the equations in the lessons. Their inputs are hypothetical; they do not run a model or benchmark your device.</p>
+                        <article class="ie-lab" id="ie-latency-lab" aria-labelledby="ie-latency-title">
+                            <h3 id="ie-latency-title">Where does the waiting happen?</h3><p>Build an end-to-end latency budget. Reduce queue time to improve the first response; change output length or inter-token latency to affect completion.</p>
+                            <div class="ie-controls"><label class="ie-control"><span>Client + network<span><output data-ie-value="network">100</output> ms</span></span><input type="range" aria-label="Client + network" data-ie-input="network" data-ie-default="100" min="0" max="500" step="10" value="100"></label><label class="ie-control"><span>Queue wait<span><output data-ie-value="queue">200</output> ms</span></span><input type="range" aria-label="Queue wait" data-ie-input="queue" data-ie-default="200" min="0" max="3000" step="50" value="200"></label><label class="ie-control"><span>Prefill + first token<span><output data-ie-value="prefill">300</output> ms</span></span><input type="range" aria-label="Prefill + first token" data-ie-input="prefill" data-ie-default="300" min="10" max="2000" step="10" value="300"></label><label class="ie-control"><span>Output tokens<span><output data-ie-value="tokens">200</output> </span></span><input type="range" aria-label="Output tokens" data-ie-input="tokens" data-ie-default="200" min="1" max="1000" step="1" value="200"></label><label class="ie-control"><span>Mean inter-token latency<span><output data-ie-value="itl">20</output> ms</span></span><input type="range" aria-label="Mean inter-token latency" data-ie-input="itl" data-ie-default="20" min="5" max="100" step="1" value="20"></label></div>
+                            <div class="ie-results" aria-live="polite" aria-atomic="true"><div><strong data-ie-result="ttft"></strong><span>Time to first token</span></div><div><strong data-ie-result="complete"></strong><span>Time to completion</span></div><div><strong data-ie-result="rate"></strong><span>Per-user decode rate</span></div></div>
+                            <div class="ie-bar" aria-hidden="true"><span class="ie-network" data-ie-bar="network"></span><span class="ie-queue" data-ie-bar="queue"></span><span class="ie-prefill" data-ie-bar="prefill"></span><span class="ie-decode" data-ie-bar="decode"></span></div>
+                            <div class="ie-legend"><span><i class="ie-network"></i>Client + network</span><span><i class="ie-queue"></i>Queue</span><span><i class="ie-prefill"></i>Prefill + first token</span><span><i class="ie-decode"></i>Remaining decode</span></div>
+                            <p class="ie-note" data-ie-result="latency-insight"></p><p class="ie-note"><strong>Try it:</strong> set output to one token. Completion should equal TTFT. Then raise queue wait without changing the GPU phases.</p><button class="ie-button secondary" type="button" data-ie-reset>Reset example</button>
+                        </article>
+                        <article class="ie-lab" id="ie-memory-lab" aria-labelledby="ie-memory-title">
+                            <h3 id="ie-memory-title">Will the workload fit in memory?</h3><p>Budget one unsharded replica of a conventional full-attention transformer. Cached tokens include prompt and retained generated tokens. Change KV heads to compare multi-head and grouped-query storage.</p>
+                            <div class="ie-controls"><label class="ie-control"><span>Parameters<span><output data-ie-value="parameters">8</output> billion</span></span><input type="range" aria-label="Parameters" data-ie-input="parameters" data-ie-default="8" min="1" max="70" step="1" value="8"></label><label class="ie-control">Weight precision<select data-ie-input="weightBits" data-ie-default="16"><option value="16" selected>16 bit</option><option value="8">8 bit</option><option value="4">4 bit</option></select></label><label class="ie-control"><span>Transformer layers<span><output data-ie-value="layers">32</output> </span></span><input type="range" aria-label="Transformer layers" data-ie-input="layers" data-ie-default="32" min="8" max="96" step="8" value="32"></label><label class="ie-control"><span>KV heads<span><output data-ie-value="heads">8</output> </span></span><input type="range" aria-label="KV heads" data-ie-input="heads" data-ie-default="8" min="1" max="32" step="1" value="8"></label><label class="ie-control">Head dimension<select data-ie-input="dimension" data-ie-default="128"><option value="64">64</option><option value="128" selected>128</option><option value="256">256</option></select></label><label class="ie-control"><span>Cached tokens per sequence<span><output data-ie-value="tokens">4096</output> </span></span><input type="range" aria-label="Cached tokens per sequence" data-ie-input="tokens" data-ie-default="4096" min="512" max="32768" step="512" value="4096"></label><label class="ie-control"><span>Active sequences<span><output data-ie-value="sequences">16</output> </span></span><input type="range" aria-label="Active sequences" data-ie-input="sequences" data-ie-default="16" min="1" max="64" step="1" value="16"></label><label class="ie-control">KV precision<select data-ie-input="kvBits" data-ie-default="16"><option value="16" selected>16 bit</option><option value="8">8 bit</option></select></label><label class="ie-control"><span>Workspace + safety reserve<span><output data-ie-value="reserve">4</output> GiB</span></span><input type="range" aria-label="Workspace + safety reserve" data-ie-input="reserve" data-ie-default="4" min="1" max="16" step="1" value="4"></label><label class="ie-control">Available memory budget<select data-ie-input="capacity" data-ie-default="48"><option value="24">24 GiB</option><option value="48" selected>48 GiB</option><option value="80">80 GiB</option><option value="160">160 GiB</option></select></label></div>
+                            <div class="ie-results" aria-live="polite" aria-atomic="true"><div><strong data-ie-result="weights"></strong><span>Raw weight storage</span></div><div><strong data-ie-result="kv"></strong><span>Raw KV storage</span></div><div><strong data-ie-result="memory-total"></strong><span>Total with reserve</span></div></div>
+                            <div class="ie-memory" aria-hidden="true"><span class="ie-weight-fill" data-ie-memory="weights"></span><span class="ie-kv-fill" data-ie-memory="kv"></span><span class="ie-reserve-fill" data-ie-memory="reserve"></span></div>
+                            <div class="ie-legend"><span><i class="ie-weight-fill"></i>Weights</span><span><i class="ie-kv-fill"></i>KV cache</span><span><i class="ie-reserve-fill"></i>Reserve</span></div>
+                            <p class="ie-note" data-ie-result="memory-status" aria-live="polite"></p><p class="ie-note"><strong>Try it:</strong> double active sequences. KV storage doubles; weight storage stays fixed. Quantization metadata, paging overhead, and model-specific cache compression are excluded.</p><button class="ie-button secondary" type="button" data-ie-reset>Reset example</button>
+                        </article>
+                        <article class="ie-lab" id="ie-roofline-lab" aria-labelledby="ie-roofline-lab-title">
+                            <h3 id="ie-roofline-lab-title">Compute or memory bandwidth?</h3><p>Move the workload’s arithmetic intensity along an idealized roofline. Peak compute and bandwidth are decimal units at a consistent precision; the chart uses a logarithmic intensity axis.</p>
+                            <div class="ie-controls"><label class="ie-control"><span>Peak dense compute<span><output data-ie-value="compute">600</output> TFLOP/s</span></span><input type="range" aria-label="Peak dense compute" data-ie-input="compute" data-ie-default="600" min="100" max="1200" step="50" value="600"></label><label class="ie-control"><span>Memory bandwidth<span><output data-ie-value="bandwidth">3</output> TB/s</span></span><input type="range" aria-label="Memory bandwidth" data-ie-input="bandwidth" data-ie-default="3" min="1" max="5" step="0.5" value="3"></label><label class="ie-control"><span>Arithmetic intensity<span><output data-ie-value="intensity">20</output> FLOP/B</span></span><input type="range" aria-label="Arithmetic intensity" data-ie-input="intensity" data-ie-default="20" min="1" max="1000" step="1" value="20"></label></div>
+                            <div class="ie-results" aria-live="polite" aria-atomic="true"><div><strong data-ie-result="bound"></strong><span>Ideal limiting resource</span></div><div><strong data-ie-result="ridge"></strong><span>Crossover intensity</span></div><div><strong data-ie-result="attainable"></strong><span>Ideal upper bound</span></div></div>
+                            <svg class="ie-chart" viewBox="0 0 640 310" role="img" aria-labelledby="ie-roof-chart-title ie-roof-chart-desc"><title id="ie-roof-chart-title">The roofline model</title><desc id="ie-roof-chart-desc" data-ie-chart-description></desc><line class="ie-axis" x1="65" y1="245" x2="580" y2="245"></line><line class="ie-axis" x1="65" y1="45" x2="65" y2="245"></line><text x="15" y="35">TFLOP/s</text><text x="18" y="53">1,200</text><text x="42" y="250">0</text><text x="62" y="269">1</text><text x="227" y="269">10</text><text x="391" y="269">100</text><text x="548" y="269">1,000</text><text x="210" y="296">Arithmetic intensity (FLOP/byte, log scale)</text><path class="ie-ceiling" data-ie-roof></path><circle class="ie-point" r="7" data-ie-roof-point></circle></svg>
+                            <p class="ie-note"><strong>Try it:</strong> at 600 TFLOP/s, 3 TB/s, and 20 FLOP/B, double peak compute. The bound stays at 60 TFLOP/s because bandwidth still limits it. Real kernels run below this ideal ceiling.</p><button class="ie-button secondary" type="button" data-ie-reset>Reset example</button>
+                        </article>
+                        <article class="ie-lab" id="ie-speculation-lab" aria-labelledby="ie-speculation-lab-title">
+                            <h3 id="ie-speculation-lab-title">When does speculation pay off?</h3><p>Balance draft cost against accepted tokens. This model assumes a constant conditional acceptance probability at every draft position, serial draft time, fixed target verification time, and one correction or bonus token per round.</p>
+                            <div class="ie-controls"><label class="ie-control"><span>Conditional acceptance<span><output data-ie-value="acceptance">80</output> %</span></span><input type="range" aria-label="Conditional acceptance" data-ie-input="acceptance" data-ie-default="80" min="0" max="100" step="1" value="80"></label><label class="ie-control"><span>Draft tokens per round<span><output data-ie-value="drafts">4</output> </span></span><input type="range" aria-label="Draft tokens per round" data-ie-input="drafts" data-ie-default="4" min="1" max="8" step="1" value="4"></label><label class="ie-control"><span>Baseline target token time<span><output data-ie-value="baseline">30</output> ms</span></span><input type="range" aria-label="Baseline target token time" data-ie-input="baseline" data-ie-default="30" min="5" max="100" step="1" value="30"></label><label class="ie-control"><span>Draft time per proposal<span><output data-ie-value="draftTime">2</output> ms</span></span><input type="range" aria-label="Draft time per proposal" data-ie-input="draftTime" data-ie-default="2" min="1" max="20" step="1" value="2"></label><label class="ie-control"><span>Target block verification<span><output data-ie-value="verifyTime">40</output> ms</span></span><input type="range" aria-label="Target block verification" data-ie-input="verifyTime" data-ie-default="40" min="10" max="150" step="1" value="40"></label></div>
+                            <div class="ie-results" aria-live="polite" aria-atomic="true"><div><strong data-ie-result="committed"></strong><span>Expected tokens / round</span></div><div><strong data-ie-result="round-time"></strong><span>Time / speculative round</span></div><div><strong data-ie-result="speedup"></strong><span>Estimated decode speedup</span></div></div>
+                            <div class="ie-draft-tokens" data-ie-drafts aria-label="Probability the accepted prefix reaches each draft position; plus one correction or bonus token"></div>
+                            <p class="ie-note" data-ie-result="spec-insight" aria-live="polite"></p><p class="ie-note"><strong>Try it:</strong> set acceptance to 0%. Drafting still costs time but commits no draft tokens. At 100%, every proposed token survives. Real engines have position-dependent acceptance, load-dependent costs, and additional overhead.</p><button class="ie-button secondary" type="button" data-ie-reset>Reset example</button>
+                        </article>
+                    </section>
+                    <section class="ie-quiz" id="ie-checkpoint" aria-labelledby="ie-quiz-title"><span class="ie-eyebrow">RETRIEVAL PRACTICE</span><h2 id="ie-quiz-title">Can you explain the mechanism?</h2><p>Answer all six questions. Each result explains the reasoning and links back to the relevant lesson. You can revise your choices and check again.</p><form id="ie-quiz-form"></form></section>
+                    <section class="ie-book ie-resources" id="ie-book" aria-labelledby="ie-book-title">
+                        <span class="ie-eyebrow">THE ORIGINAL BOOK</span><h2 id="ie-book-title">Read Inference Engineering</h2>
+                        <p><cite>Inference Engineering</cite> by Philip Kiely · Baseten Books, 2026 · 259 PDF pages · 23 MB. Browse the supplied book here while studying the companion lessons.</p>
+                        <div id="ie-book-reader" class="ie-pdf-reader" aria-label="Inference Engineering PDF reader" aria-busy="false">
+                            <div class="ie-pdf-toolbar">
+                                <div class="ie-pdf-pagination" role="group" aria-label="Book page navigation">
+                                    <button class="ie-button secondary" type="button" data-book-previous data-book-control disabled>Previous page</button>
+                                    <form class="ie-pdf-page-form"><label for="ie-book-page">PDF page</label><input id="ie-book-page" data-book-page data-book-control type="number" min="1" max="259" step="1" value="1" required disabled><span>of <span data-book-count>259</span></span><button class="ie-button secondary" type="submit" data-book-control disabled>Go</button></form>
+                                    <button class="ie-button secondary" type="button" data-book-next data-book-control disabled>Next page</button>
+                                </div>
+                                <div class="ie-pdf-settings">
+                                    <label class="ie-control">Jump to a chapter<select data-book-chapter data-book-control disabled><option value="">Choose a chapter</option><option value="5">Table of contents</option><option value="17">Inference</option><option value="25">Prerequisites</option><option value="41">Models</option><option value="73">Hardware</option><option value="95">Software</option><option value="119">Techniques</option><option value="155">Modalities</option><option value="179">Production</option><option value="211">Glossary</option><option value="233">Recommended reading</option></select></label>
+                                    <label class="ie-control">Book zoom<select data-book-zoom data-book-control disabled><option value="fit">Fit to width</option><option value="0.75">75%</option><option value="1">100%</option><option value="1.25">125%</option><option value="1.5">150%</option><option value="2">200%</option></select></label>
+                                </div>
+                            </div>
+                            <p class="ie-note ie-pdf-status" data-book-status role="status">The preview loads when you reach this section.</p>
+                            <button class="ie-button" type="button" data-book-load>Load book preview</button>
+                            <div class="ie-pdf-stage" tabindex="0" role="region" aria-label="Book page preview. Use left and right arrow keys to change pages." hidden><div class="ie-pdf-page" hidden><canvas role="img" aria-label="Book page preview"></canvas></div></div>
+                            <details data-book-page-text hidden><summary>Read page text</summary><div class="ie-pdf-text" data-book-text></div></details>
+                        </div>
+                        <div class="ie-actions"><a class="ie-button secondary" href="assets/books/inference-engineering.pdf" target="_blank" rel="noopener noreferrer">Open PDF</a><a class="ie-button secondary" href="assets/books/inference-engineering.pdf" download="Inference Engineering.pdf">Download PDF</a></div>
+                        <p class="ie-note">Page controls use PDF page numbers. From the table of contents onward, subtract two to find the printed page number. The reader also provides extractable page text; the original PDF is available above if your browser cannot display the preview.</p>
+                    </section>
+                    <section class="ie-resources" id="ie-resources" aria-labelledby="ie-resources-title">
+                        <span class="ie-eyebrow">SOURCE NOTES &amp; NEXT STEPS</span><h2 id="ie-resources-title">Continue from the primary sources</h2>
+                        <p>This independent learning companion is based on <cite>Inference Engineering</cite> by Philip Kiely, published by Baseten Books (2026), supplied as a PDF. The lessons are original explanations and examples, organized around the book’s concepts. Source ranges above use printed page numbers; add two for PDF viewer page numbers in the supplied edition.</p>
+                        <p>The book states a January 2026 knowledge cutoff. Hardware availability, engine features, command-line options, and prices change. This chapter emphasizes mechanisms and uses hypothetical lab inputs; consult the documentation for the exact model, hardware, and software version you deploy.</p>
+                        <ul class="ie-resource-list">
+                            <li><a href="https://arxiv.org/abs/2205.14135" target="_blank" rel="noopener noreferrer">FlashAttention: IO-aware exact attention</a> — the original algorithm and its memory-traffic analysis.</li>
+                            <li><a href="https://arxiv.org/abs/2309.06180" target="_blank" rel="noopener noreferrer">PagedAttention and vLLM</a> — block-based management of dynamically growing KV state.</li>
+                            <li><a href="https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/" target="_blank" rel="noopener noreferrer">vLLM: automatic prefix caching</a> — reuse rules and implementation constraints.</li>
+                            <li><a href="https://docs.vllm.ai/en/stable/serving/parallelism_scaling/" target="_blank" rel="noopener noreferrer">vLLM: parallelism and scaling</a> — layouts, topology, and capacity considerations.</li>
+                            <li><a href="https://arxiv.org/abs/2302.01318" target="_blank" rel="noopener noreferrer">Speculative sampling</a> — draft verification and preserving the target distribution.</li>
+                            <li><a href="https://nvidia.github.io/TensorRT-LLM/features/disagg-serving.html" target="_blank" rel="noopener noreferrer">TensorRT-LLM: disaggregated serving</a> — worker coordination and KV-state transfer.</li>
+                            <li><a href="https://docs.pytorch.org/docs/stable/generated/torch.compile.html" target="_blank" rel="noopener noreferrer">PyTorch compilation</a> — graph specialization and compiler behavior.</li>
+                            <li><a href="https://huggingface.co/docs/diffusers/en/optimization/fp16" target="_blank" rel="noopener noreferrer">Diffusers: accelerating inference</a> — precision, compilation, and attention in diffusion pipelines.</li>
+                        </ul>
+                        <div class="ie-worked"><strong>A practical capstone</strong><p>Choose one workload. Write its quality floor and latency targets, estimate weights and request-state memory, collect a baseline at several arrival rates, identify the dominant bottleneck, change one setting, and compare quality, goodput, tail latency, and total cost. Explain both the improvement and its tradeoff.</p></div>
+                    </section>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <footer>
@@ -8589,6 +8700,9 @@ for step in range(8):
     <script src="reasoning-planning-deep-dive.js?v=20260715-practical-2"></script>
     <script src="neural-engine.js?v=20260905-2"></script>
     <script src="neural-and-gate-three.js?v=20260905-2"></script>
-    <script src="learning-studio.js?v=20260905-2"></script>
+    <script src="inference-engineering-content.js?v=20261206-1"></script>
+    <script src="inference-engineering.js?v=20261206-2"></script>
+    <script src="inference-book-reader.js?v=20261206-1"></script>
+    <script src="learning-studio.js?v=20261206-inference-1"></script>
 </body>
 </html>
